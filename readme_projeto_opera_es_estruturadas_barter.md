@@ -1,132 +1,79 @@
-# 🌾 Operações Estruturadas Barter — BI & Simulador de Cenários
+# 🌾 Operações Estruturadas via Barter no Agronegócio — Business Intelligence (Power BI)
 
-Case real desenvolvido em parceria entre a **Escola DNC** e uma **empresa parceira de tecnologia e Business Intelligence**, com foco na criação de uma solução completa no **Power BI** para o monitoramento, análise de viabilidade e simulação de cenários em operações de **Barter** no agronegócio.
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
+![DAX](https://img.shields.io/badge/DAX-Data%20Analysis-blue?style=for-the-badge)
+![Google Sheets](https://img.shields.io/badge/Google%20Sheets-34A853?style=for-the-badge&logo=google-sheets&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Concluído-brightgreen?style=for-the-badge)
 
-## 📁 Estrutura do Repositório
+> **Nota sobre confidencialidade:** Este projeto foi desenvolvido como um **case real de Business Intelligence para uma empresa parceira** do setor de tecnologia e BI, com o objetivo de expandir seu portfólio de dashboards analíticos para o agronegócio. Por questões de confidencialidade, o nome da empresa cliente foi omitido e parte dos dados operacionais foi anonimizada e adaptada para o cenário da cooperativa fictícia **SoyCoop**.
 
+---
+
+## 📌 Contexto de Negócio
+
+No agronegócio brasileiro, o **Barter** é uma operação estruturada de troca direta sem intermediação monetária imediata: o produtor rural recebe insumos agrícolas (sementes, fertilizantes e defensivos) e, em contrapartida, compromete-se a entregar parte da produção futura (geralmente soja ou milho) formalizada por meio de uma **CPR (Cédula de Produto Rural)**.
+
+Apesar de reduzir a necessidade de capital inicial e mitigar riscos cambiais, o Barter exige controle rigoroso sobre custos por hectare, produtividade esperada, preço fixado da saca e exposição a oscilações de mercado.
+
+### 🎯 Objetivo do Projeto
+Desenvolver uma solução analítica e dinâmica no **Power BI** que permita a gestores e produtores da cooperativa **SoyCoop**:
+* Monitorar a viabilidade técnica e financeira de **12 operações distintas de Barter** na cultura da soja (fase de plantio e planejamento);
+* Comparar receitas estimadas, custos operacionais, margens e níveis de comprometimento da safra;
+* **Simular cenários em tempo real** alterando variáveis críticas (preço da saca, produtividade, logística e custos de insumos) para antecipar impactos no ROI e no *break-even*.
+
+---
+
+## 📂 Estrutura do Repositório
+
+```text
+agro-barter-bi/
+├── dashboards/
+│   └── operacoes_barter_soycoop.pbix     # Arquivo do relatório Power BI
+├── dados/
+│   └── base_operacoes_barter.xlsx        # Base estruturada (dados anonimizados/simulados)
+├── documentacao/
+│   ├── dicionario_de_dados.md            # Detalhamento das tabelas e colunas
+│   └── medidas_dax.md                    # Documentação completa das fórmulas DAX
+├── imagens/
+│   ├── 01_visao_geral.png                # Captura da página Visão Geral
+│   ├── 02_painel_tecnico.png             # Captura do Painel Produtivo/Técnico
+│   ├── 03_painel_financeiro.png          # Captura do Painel Financeiro
+│   └── 04_simulador.png                  # Captura da página Simulador
+└── README.md
 ```
-operacoes-barter-bi/
-├── assets/                          # Prints das 4 páginas do dashboard e GIF do simulador
-│   ├── 01_visao_geral.png
-│   ├── 02_painel_produtivo.png
-│   ├── 03_painel_financeiro.png
-│   └── 04_simulador_cenarios.png
-├── data/                            # Base de dados estruturada (Google Sheets / Excel)
-│   ├── base_barter_soycoop.xlsx     # Planilha consolidada com as 5 abas
-├── docs/                            # Documentação oficial e entregas do projeto
-│   ├── documentacao_projeto.pdf     # Relatório técnico e Business Understanding
-│   └── apresentacao_barter.pdf      # Pitch final do projeto
-├── powerbi/                         # Arquivo do dashboard e medidas
-│   ├── SoyCoop_Barter_BI.pbix       # Arquivo principal do Power BI
-│   └── medidas_dax.txt              # Documentação das fórmulas DAX utilizadas
-└── README.md                        # Este arquivo
 
-```
-
-## 🎯 Contexto e Problema de Negócio
-
-O **Barter** é uma modalidade de negociação muito comum no agronegócio brasileiro que consiste na troca direta de insumos agrícolas (sementes, fertilizantes e defensivos) por produção futura (grãos), sem a necessidade de transações monetárias imediatas.
-
-Neste case real, a **empresa parceira** — especializada em soluções e plataformas de Business Intelligence — buscou expandir seu portfólio de dashboards integrados para atender clientes do setor agropecuário. Para tangibilizar e validar a solução antes da implementação em escala, o projeto foi modelado para uma cooperativa fictícia chamada **SoyCoop**, que gerencia 12 operações distintas de fazendas produtoras de **soja**.
-
-**Objetivo:** Entregar um dashboard analítico, dinâmico e de leitura rápida (regra dos 15 segundos) que permita aos gestores avaliar a viabilidade técnica e financeira de cada operação de Barter e simular variações de mercado e custos antes da tomada de decisão.
+---
 
 ## 🗄️ Arquitetura e Modelagem de Dados
 
-A base de dados foi estruturada no **Google Sheets** (utilizando fórmulas automatizadas de cruzamento como `VLOOKUP`) e dividida em **5 tabelas principais** que alimentam o Power BI:
+A base de dados foi estruturada em **5 tabelas integradas** (originalmente modeladas no Google Sheets com uso de fórmulas `VLOOKUP` para cruzamento automatizado de dosagens, preços unitários e custos por fazenda):
 
-1. **Dados das Operações:** Informações gerais das 12 fazendas (município, estado, área em hectares, fornecedor, produtividade esperada).
+| Tabela | Descrição | Principais Campos |
+| :--- | :--- | :--- |
+| **1. Dados das Operações** | Cadastro das 12 fazendas e contratos de Barter | Fazenda, Estado, Município, Área (ha), Fornecedor, CPR, Datas de Emissão/Vencimento, Sacas Comprometidas, Preço Fixado |
+| **2. Lista de Insumos** | Catálogo técnico de insumos agrícolas | Categoria (Sementes, Fertilizantes, Defensivos), Subtipo, Ingrediente Ativo, Dose/ha, Preço Unitário, Empresa, Fonte/Bula |
+| **3. Insumos Aplicados** | Consumo e custo calculado por operação | Quantidade (kg/unidade) por fazenda conforme área e dosagem, Custo total por produto |
+| **4. Projeção Financeira** | Consolidação de resultados esperados | Receita Estimada (R$), Custo Insumos (R$), Custo Logístico (R$), Custo Total (R$), Break-even (sc/ha), Margem Projetada (R$), ROI (%) |
+| **5. Compromisso (CPR)** | Resumo contratual da operação de troca | Valor CPR (R$), Qtd. Sacas Comprometidas (sc), Preço da Saca Fixado (R$/sc) |
 
-2. **Lista de Insumos:** Catálogo de defensivos, fertilizantes e sementes (categoria, subtipo, ingrediente ativo, dosagem por hectare e preço unitário, baseados em bulas reais e referências de mercado como Agrofit/MAPA).
+### Referências Técnicas Utilizadas na Base
+* **Agrofit (MAPA):** Referência oficial de defensivos e bulas agrícolas.
+* **Caderno CADE — Mercado de Insumos Agrícolas:** Estruturação das categorias de sementes, fertilizantes e defensivos.
+* **Balança Comercial (MDIC) & Conteúdos Técnicos de Barter:** Premissas de mercado e precificação de commodities.
 
-3. **Insumos Aplicados:** Cálculo automático da quantidade (kg/L/unidades) e do custo de cada produto por fazenda de acordo com a área plantada.
-
-4. **Projeção Financeira:** Consolidação de Receita Estimada, Custo de Insumos, Custo Logístico, Custo Total, Break-even (sc/ha), Margem Projetada e ROI (%).
-
-5. **Dados do Compromisso (CPR):** Detalhes da Cédula de Produto Rural (Valor CPR, quantidade de sacas comprometidas, datas de emissão/vencimento e preço fixado da saca).
+---
 
 ## 📊 Estrutura do Dashboard (Power BI)
 
-O relatório foi construído seguindo boas práticas de UX/UI para BI (hierarquia visual, semáforos de alerta e drill-down intuitivo) e dividido em **4 páginas**:
+O relatório foi projetado seguindo diretrizes de **usabilidade e clareza decisória** (regra dos 15 segundos de leitura, hierarquia visual limpa, filtros intuitivos e alertas por formatação condicional), dividido em **4 páginas**:
 
 ### 1. Visão Geral
-
-* **KPIs:** Faturamento Esperado, Custo Total, Margem Projetada, Sacas Projetadas e Sacas Comprometidas.
-
-* **Visualizações:** Comparativos agrupados por estado (produtividade média/ha, proporção do Barter no custo total, faturamento médio vs. custo médio/ha) e tabela resumo das fazendas.
+* **KPIs Principais:** Faturamento Esperado, Custo Total, Margem Projetada, Sacas Projetadas e Sacas Comprometidas.
+* **Visualizações:** Comparativos agrupados por Estado (produtividade média/ha, proporção do Barter sobre o custo total e faturamento médio/ha vs. custo médio/ha) + tabela executiva detalhada por fazenda.
 
 ### 2. Painel Produtivo / Técnico
-
 * **Filtros:** Fazenda e Estado.
+* **KPIs Principais:** Média de Hectares, Média de Sacas Produzidas, Média de Sacas/ha, Média de Sacas Comprometidas/ha e Média de Break-even/ha.
+* **Visualizações:** Barras 100% empilhadas (sacas comprometidas vs. esperadas), *Treemap* dos insumos mais utilizados por categoria, mapa geográfico de contribuição produtiva e gráfico de linhas comparando produção/ha vs. *break-even*/ha.
 
-* **KPIs:** Média de Hectares, Média de Sacas Produzidas, Sacas Produzidas/ha, Sacas Comprometidas/ha e Break-even médio/ha.
-
-* **Visualizações:** Proporção de sacas comprometidas vs. esperadas (barras 100% empilhadas), Treemap dos insumos mais utilizados por categoria, mapa geográfico de contribuição produtiva e gráfico de linhas comparando Produção/ha vs. Break-even.
-
-### 3. Painel Financeiro
-
-* **Filtros:** Fazenda e Estado.
-
-* **KPIs:** Faturamento Esperado, Custo Total, Margem Projetada e Valor do Barter.
-
-* **Visualizações:** Divisão de gastos (insumos, logística, CPR), Margem Esperada por fazenda (com formatação condicional para margens negativas), mapa de contribuição financeira, Custo/ha vs. Receita/ha e gráfico de ROI (%) por fazenda.
-
-### 4. Simulador de Cenários (What-If)
-
-* Utilizando **Parâmetros de Intervalo Numérico** no Power BI, foram criados **6 slicers interativos** (Defensivos, Produtividade, Fertilizantes, Sementes, Preço da Saca e Logística).
-
-* Permite testar variações percentuais (ex.: queda de 10% no preço da soja ou aumento de 15% no custo de fertilizantes) e observar em tempo real o impacto na **Receita Simulada, Custo Simulado, Margem, Break-even e ROI (%)** de cada fazenda.
-
-## 🧮 Principais Medidas DAX Utilizadas
-
-```
-// Métricas Base
-Custo Total Original = 
-    SUM('Projeção Financeira'[Custo_Insumos (R$)]) + 
-    SUM('Projeção Financeira'[Custo_logístico(R$)]) + 
-    SUM('Projeção Financeira'[Valor_CPR (R$)])
-
-Receita por Hectare = 
-    SUM('Projeção Financeira'[Receita_Estimada (R$)]) / 
-    SUM('Projeção Financeira'[Área (ha)])
-
-Margem Original = [Receita Original] - [Custo Total Original]
-
-Break-Even = ROUNDUP(AVERAGE('Projeção Financeira'[Break-even (Sc/ha)]), 0)
-
-// Métricas do Simulador (What-If)
-Receita Total Ajustada = 
-    SUM('Projeção Financeira'[Receita_Estimada (R$)]) * [Valor Fator_Preço] * [Valor Fator_Produtividade]
-
-Custo Total Ajustado = 
-    (SUM('Projeção Financeira'[Custo_Insumos (R$)]) * [Valor Fator_Fertilizantes] * [Valor Fator_Sementes]) + 
-    (SUM('Projeção Financeira'[Custo_logístico(R$)]) * [Valor Fator_Logística]) + 
-    SUM('Projeção Financeira'[Valor_CPR (R$)])
-
-Margem Ajustada = [Receita Total Ajustada] - [Custo Total Ajustado]
-
-ROI Ajustado = (([Margem Ajustada] - [Custo Total Ajustado]) / [Custo Total Ajustado]) * 100
-
-```
-
-## 🛠️ Ferramentas e Tecnologias
-
-* **Power BI Desktop** (Modelagem, DAX, Parâmetros What-If e Storytelling de Dados)
-
-* **Google Sheets / Excel** (Estruturação da base, ETL inicial e fórmulas relacionais)
-
-## 👥 Equipe e Créditos
-
-* **Desenvolvimento (Grupo 7 — Escola DNC):** Guilherme Maciel Queiroz, Ana Larissa e Rafael.
-
-* **Cliente / Sponsor:** Empresa parceira do setor de Tecnologia & BI (case real sob confidencialidade).
-
-* **Orientação:** Prof. Guilhermino Gomes (Escola DNC).
-
-## 📬 Contato
-
-**Guilherme Maciel Queiroz**
-
-*Analista de Dados & Business Intelligence*
-
-📧 gmq2000@gmail.com | 🔗 [LinkedIn](#) | 🐙 [GitHub](#)
+### 3. Pain
