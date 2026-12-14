@@ -76,4 +76,110 @@ O relatório foi projetado seguindo diretrizes de **usabilidade e clareza decis�
 * **KPIs Principais:** Média de Hectares, Média de Sacas Produzidas, Média de Sacas/ha, Média de Sacas Comprometidas/ha e Média de Break-even/ha.
 * **Visualizações:** Barras 100% empilhadas (sacas comprometidas vs. esperadas), *Treemap* dos insumos mais utilizados por categoria, mapa geográfico de contribuição produtiva e gráfico de linhas comparando produção/ha vs. *break-even*/ha.
 
-### 3. Pain
+### 3. Painel Financeiro
+* **Filtros:** Fazenda e Estado.
+* **KPIs Principais:** Faturamento Esperado, Custo Total, Margem Projetada e Valor do Barter.
+* **Visualizações:** Composição de gastos (gráfico de pizza), margem esperada por fazenda com alerta visual para valores negativos, mapa de contribuição financeira, custo/ha vs. receita/ha e gráfico de faixas com **ROI (%)** destacando operações deficitárias.
+
+### 4. Simulador de Cenários (Análise de Sensibilidade)
+Construído com **Parâmetros de Intervalo Numérico** no Power BI, permitindo ajustar **6 fatores independentes** via *slicers* (escala de `0,1` a `2,0` ou `3,0`, com padrão `1,0`):
+* **Preço da Saca** | **Produtividade** | **Fertilizantes** | **Sementes** | **Defensivos** | **Logística**
+
+> **Exemplo prático:** Ajustar o fator de Preço para `1,10` simula imediatamente um aumento de 10% no preço da saca de soja, recalculando Receita Simulada, Margem Simulada, Break-even e ROI por fazenda em tempo real.
+
+---
+
+## 🧮 Principais Medidas DAX
+
+### Indicadores Financeiros e Produtivos
+```dax
+Custo Total Original =
+SUM('Projeção Financeira'[Custo_Insumos (R$)])
++ SUM('Projeção Financeira'[Custo_logístico(R$)])
++ SUM('Projeção Financeira'[Valor_CPR (R$)])
+
+Custo Total/HA =
+DIVIDE(
+    [Custo Total Original],
+    SUM('Projeção Financeira'[Área (ha)])
+)
+
+Receita Original =
+SUM('Projeção Financeira'[Receita_Estimada (R$)])
+
+Receita por Hectare =
+DIVIDE(
+    SUM('Projeção Financeira'[Receita_Estimada (R$)]),
+    SUM('Projeção Financeira'[Área (ha)])
+)
+
+Margem Original =
+[Receita Original] - [Custo Total Original]
+
+Margem (P/HA) =
+[Receita por Hectare] - [Custo Total/HA]
+
+Break-Even =
+ROUNDUP(AVERAGE('Projeção Financeira'[Break-even (Sc/ha)]), 0)
+```
+
+### Parâmetros e Medidas do Simulador
+```dax
+-- Exemplo de criação de parâmetro de sensibilidade (Preço)
+Fator_Preco = GENERATESERIES(0.1, 3, 0.1)
+Valor Fator_Preço = SELECTEDVALUE('Fator_Preco'[Fator_Preço], 1)
+
+-- Medidas Dinâmicas Simuladas
+Receita Total Ajustada =
+SUM('Projeção Financeira'[Receita_Estimada (R$)])
+* [Valor Fator_Preço]
+* [Valor Fator_Produtividade]
+
+Custo Total Ajustado =
+(SUM('Projeção Financeira'[Custo_Insumos (R$)]) * [Valor Fator_Fertilizantes] * [Valor Fator_Sementes])
++ (SUM('Projeção Financeira'[Custo_logístico(R$)]) * [Valor Fator_Logística])
++ SUM('Projeção Financeira'[Valor_CPR (R$)])
+
+Margem Ajustada =
+[Receita Total Ajustada] - [Custo Total Ajustado]
+
+Produtividade Simulada =
+SUM('Projeção Financeira'[Produtividade_Esperada(sc/ha)]) * [Valor Fator_Produtividade]
+
+Margem (ha) Ajustada =
+DIVIDE([Margem Ajustada], SUM('Projeção Financeira'[Área (ha)]))
+
+ROI Ajustado =
+DIVIDE(([Margem Ajustada] - [Custo Total Ajustado]), [Custo Total Ajustado]) * 100
+```
+
+---
+
+## 📸 Prévia dos Dashboards
+
+> *(Adicione os prints das páginas do Power BI na pasta `imagens/` e descomente as linhas abaixo para exibi-los aqui)*
+
+```markdown
+![Visão Geral](imagens/01_visao_geral.png)
+![Painel Produtivo](imagens/02_painel_tecnico.png)
+![Painel Financeiro](imagens/03_painel_financeiro.png)
+![Simulador](imagens/04_simulador.png)
+```
+
+---
+
+## 💡 Principais Resultados e Aprendizados
+
+* **Estruturação ponta a ponta:** Modelagem de dados relacionais para operações financeiras complexas do agronegócio (Barter e CPR).
+* **Tomada de decisão orientada a cenários:** O simulador permite responder rapidamente a perguntas estratégicas como *"Qual o impacto na margem se o preço da soja cair 5%?"* ou *"Qual o efeito de um aumento nos custos logísticos ou de fertilizantes?"*.
+* **Visualização focada no usuário:** Aplicação de boas práticas de storytelling com dados, evitando poluição visual e destacando operações de risco via formatação condicional.
+
+---
+
+## 👤 Autor
+
+**Guilherme Maciel Queiroz**  
+Analista de Dados & Business Intelligence  
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/SEU-LINKEDIN)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SEU-USUARIO)
