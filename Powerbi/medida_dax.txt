@@ -1,0 +1,67 @@
+Custo Total/HA = sum('Projeção Financeira'[Custo_Total (R$)])/ sum('Projeção
+Financeira'[Área (ha)])
+
+Receita por Hectare = SUM('Projeção Financeira'[Receita_Estimada (R$)]) /
+SUM('Projeção Financeira'[Área (ha)])
+
+Break-Even = ROUNDUP(AVERAGE('Projeção Financeira'[ Break-even (Sc/ha)]),0)
+
+Média de Sacas p/fazenda = ROUNDUP(AVERAGE('Projeção Financeira'[Produtividade
+Total]),2)
+
+Área média = ROUNDUP(AVERAGE('Projeção Financeira'[Área (ha)]),1)
+
+Custo Total/HA = [Custo Total Original]/ sum('Projeção Financeira'[Área (ha)])Custo
+
+Total Original = SUM('Projeção Financeira'[Custo_Insumos (R$)]) + SUM('Projeção Financeira'[Custo_logístico(R$)]) + SUM('Projeção Financeira'[Valor_CPR (R$)]);
+
+Receita Original = SUM('Projeção Financeira'[Receita_Estimada (R$)])
+
+Margem Original = [Receita Original] - [Custo Total Original]
+
+Margem(P/HA) = [Receita por Hectare] - [Custo Total/HA]
+
+
+Receita Total Ajustada = SUM('Projeção Financeira'[Receita_Estimada (R$)]) * [Valor
+Fator_Preço] * [Valor Fator_Produtividade];
+Custo Total Ajustado = (SUM('Projeção Financeira'[Custo_Insumos (R$)]) * [Valor
+Fator_Fertilizantes] * [Valor Fator_Sementes]+ (SUM('Projeção
+Financeira'[Custo_logístico(R$)]) * [Valor Fator_Logística] + (SUM('Projeção
+Financeira'[Valor_CPR (R$)]) )));
+
+Margem Ajustada = [Receita Total Ajustada] - [Custo Total Ajustado]
+
+Produtividade simulada = SUM('Projeção Financeira'[Produtividade_Esperada(sc/ha)])
+* [Valor Fator_Produtividade]
+
+Margem (ha) ajustada = [Margem Ajustada] / SUM('Projeção Financeira'[Área (ha)])
+
+ROI Ajustado = (([Margem Ajustada]- [Custo Total Ajustado])/[Custo Total Ajustado])
+*100
+
+Fórmulas dos slicers do simulador:
+
+Fator_Sementes = GENERATESERIES(CURRENCY(0.1), CURRENCY(2), CURRENCY(0.1))
+
+Valor Fator_Sementes = SELECTEDVALUE('Fator_Sementes'[Fator_Sementes], 1)
+
+Fator_Produtividade = GENERATESERIES(CURRENCY(0.1), CURRENCY(3), CURRENCY(0.1))
+
+Valor Fator_Produtividade =
+SELECTEDVALUE('Fator_Produtividade'[Fator_Produtividade], 1)
+
+Fator_Preco = GENERATESERIES(0.1, 3, 0.1)
+Valor Fator_Preço = SELECTEDVALUE('Fator_Preco'[Fator_Preço], 1)
+
+Fator_Logística = GENERATESERIES(CURRENCY(0.1), CURRENCY(2), CURRENCY(0.1))
+
+Valor Fator_Logística = SELECTEDVALUE('Fator_Logística'[Fator_Logística], 1)
+
+Fator_Fertilizantes = GENERATESERIES(CURRENCY(0.1), CURRENCY(3), CURRENCY(0.1))
+
+Valor Fator_Fertilizantes =
+SELECTEDVALUE('Fator_Fertilizantes'[Fator_Fertilizantes], 1)
+
+Fator_Defensivos = GENERATESERIES(CURRENCY(0.1), CURRENCY(2), CURRENCY(0.1))
+
+Valor Fator_Defensivos = SELECTEDVALUE('Fator_Defensivos'[Fator_Defensivos], 1)
